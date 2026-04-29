@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0f">
+<title>BDSM 人格向量 · 多维度属性测试 v2</title>
+<style>
+:root{--bg:#0d0d0f;--surface:#18181c;--surface2:#222228;--border:#2e2e38;--accent:#c084fc;--accent2:#f472b6;--accent3:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--red:#f87171;--green:#34d399;--yellow:#fbbf24;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;min-height:100vh;line-height:1.6}
+.container{max-width:780px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.hero{text-align:center;padding:3rem 1rem 2rem}
+.hero-badge{display:inline-block;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:.3em .9em;border-radius:99px;margin-bottom:1rem}
+.hero h1{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#c084fc 0%,#f472b6 50%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+.hero p{color:var(--muted);font-size:.95rem;max-width:480px;margin:0 auto}
+.tabs{display:flex;gap:.5rem;background:var(--surface);border-radius:var(--radius);padding:.4rem;margin-bottom:2rem}
+.tab-btn{flex:1;padding:.6rem;border:none;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s;font-family:inherit}
+.tab-btn.active{background:var(--surface2);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.2rem}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.question-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;margin-bottom:1rem;transition:border-color .2s}
+.question-block:hover{border-color:rgba(192,132,252,.4)}
+.q-num{font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.08em;margin-bottom:.5rem}
+.q-text{font-size:1rem;font-weight:500;margin-bottom:1.1rem;color:var(--text)}
+.options{display:flex;gap:.5rem;flex-wrap:wrap}
+.opt-btn{flex:1;min-width:80px;padding:.55rem .4rem;border:1.5px solid var(--border);border-radius:10px;background:transparent;color:var(--muted);font-size:.82rem;cursor:pointer;transition:all .15s;text-align:center;font-family:inherit;line-height:1.4}
+.opt-btn:hover{border-color:var(--accent);color:var(--text)}
+.opt-btn.sel0{border-color:var(--accent);background:rgba(192,132,252,.15);color:var(--accent);font-weight:600}
+.opt-btn.sel1{border-color:var(--accent2);background:rgba(244,114,182,.13);color:var(--accent2);font-weight:600}
+.opt-btn.sel2{border-color:var(--accent3);background:rgba(56,189,248,.13);color:var(--accent3);font-weight:600}
+.opt-btn.sel3{border-color:var(--yellow);background:rgba(251,191,36,.1);color:var(--yellow);font-weight:600}
+.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.gender-grid .opt-btn{flex:unset}
+.progress-bar-wrap{height:4px;background:var(--border);border-radius:99px;margin-bottom:1.5rem;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:99px;transition:width .3s ease}
+.progress-label{text-align:right;font-size:.75rem;color:var(--muted);margin-bottom:.3rem}
+.submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,#7c3aed,#db2777);border:none;border-radius:var(--radius);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:1rem;transition:opacity .2s,transform .15s;letter-spacing:.05em;font-family:inherit}
+.submit-btn:hover{opacity:.9;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.result-hero{text-align:center;padding:2rem 0 1.5rem}
+.archetype-badge{display:inline-block;padding:.5rem 1.6rem;background:linear-gradient(135deg,#7c3aed 0%,#db2777 60%,#0284c7 100%);border-radius:99px;font-size:1.5rem;font-weight:800;letter-spacing:.05em;margin-bottom:.8rem}
+.archetype-desc{color:var(--muted);font-size:.95rem;max-width:500px;margin:0 auto;line-height:1.8}
+.dimension-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
+.dim-label{width:110px;font-size:.82rem;color:var(--muted);flex-shrink:0}
+.dim-label.right{text-align:right}
+.dim-bar-bg{flex:1;height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.dim-bar-fill{height:100%;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.dim-val{width:42px;font-size:.82rem;font-weight:700;text-align:right}
+.dim-axis{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:.3rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.tag{padding:.3em .8em;border-radius:99px;font-size:.78rem;font-weight:600;border:1px solid}
+.tp{border-color:var(--accent);color:var(--accent);background:rgba(192,132,252,.1)}
+.tpk{border-color:var(--accent2);color:var(--accent2);background:rgba(244,114,182,.1)}
+.tb{border-color:var(--accent3);color:var(--accent3);background:rgba(56,189,248,.1)}
+.ty{border-color:var(--yellow);color:var(--yellow);background:rgba(251,191,36,.1)}
+.tg{border-color:var(--green);color:var(--green);background:rgba(52,211,153,.1)}
+.tr{border-color:var(--red);color:var(--red);background:rgba(248,113,113,.1)}
+.share-row{display:flex;gap:.6rem;margin-top:.6rem}
+.share-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.55rem .8rem;color:var(--text);font-size:.8rem;outline:none;font-family:inherit}
+.copy-btn{padding:.55rem 1.1rem;background:var(--surface2);border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
+.copy-btn:hover{background:rgba(192,132,252,.15)}
+.copy-btn.copied{border-color:var(--green);color:var(--green);background:rgba(52,211,153,.1)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--surface2);border-radius:10px;padding:1rem;text-align:center}
+.stat-num{font-size:1.8rem;font-weight:800}
+.stat-lbl{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.retake-btn{display:block;width:100%;margin-top:1rem;padding:.75rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--muted);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;font-family:inherit}
+.retake-btn:hover{border-color:var(--accent);color:var(--accent)}
+.hidden{display:none!important}
+.shared-banner{background:rgba(192,132,252,.1);border:1px solid #c084fc;border-radius:10px;padding:.8rem 1rem;font-size:.85rem;color:#c084fc;margin-bottom:1rem;text-align:center}
+canvas{display:block;margin:0 auto}
+/* ── Mobile responsive ── */
+@media(max-width:500px){
+  .container{padding:1rem .8rem 3rem}
+  .hero{padding:2rem .5rem 1.5rem}
+  .hero h1{font-size:1.5rem}
+  .hero p{font-size:.85rem}
+  .hero-badge{font-size:.65rem;padding:.25em .7em}
+  .tabs{gap:.3rem;padding:.3rem}
+  .tab-btn{font-size:.78rem;padding:.5rem .3rem}
+  .section-card{padding:1rem .9rem;border-radius:12px}
+  .question-block{padding:1rem;border-radius:12px}
+  .q-text{font-size:.92rem;margin-bottom:.9rem}
+  .options{flex-direction:column;gap:.4rem}
+  .opt-btn{min-width:unset;width:100%;padding:.6rem .7rem;font-size:.83rem;text-align:left;line-height:1.5}
+  .gender-grid{grid-template-columns:1fr;gap:.4rem}
+  .gender-grid .opt-btn{flex:unset}
+  .dimension-row{gap:.4rem}
+  .dim-label{width:52px;font-size:.68rem}
+  .dim-val{width:36px;font-size:.75rem}
+  .dim-axis{font-size:.62rem}
+  .stat-grid{grid-template-columns:1fr 1fr;gap:.6rem}
+  .stat-card{padding:.8rem}
+  .stat-num{font-size:1.4rem}
+  .share-row{flex-direction:column;gap:.4rem}
+  .share-input{font-size:.78rem}
+  .copy-btn{width:100%;text-align:center}
+  .archetype-badge{font-size:1.2rem;padding:.4rem 1.2rem}
+  .archetype-desc{font-size:.88rem}
+  canvas{width:100%!important;height:auto!important}
+  .section-label{font-size:.68rem}
+  .tag{font-size:.72rem;padding:.25em .65em}
+  #page-about .section-card:last-child div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
+@media(max-width:374px){
+  .hero h1{font-size:1.3rem}
+  .opt-btn{font-size:.8rem;padding:.55rem .6rem}
+  .archetype-badge{font-size:1.05rem;padding:.35rem 1rem}
+}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <div class="hero-badge">🔮 多维度属性测试</div>
+  <h1>BDSM 人格向量</h1>
+  <p>通过 40 道问题，从 7 个维度精准定位你的属性倾向<br>结果可分享 · 数据长期有效 · 附社区统计</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('test')" id="tab-test">📋 开始测试</button>
+  <button class="tab-btn" onclick="switchTab('stats')" id="tab-stats">📊 社区统计</button>
+  <button class="tab-btn" onclick="switchTab('about')" id="tab-about">ℹ️ 维度说明</button>
+</div>
+
+<!-- TEST PAGE -->
+<div id="page-test">
+  <div class="progress-label" id="progressLabel">0 / 40 题已完成</div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+  <div id="questions-container"></div>
+  <button class="submit-btn" id="submitBtn" onclick="submitTest()" disabled>查看我的结果 →</button>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="page-result" class="hidden">
+  <div id="sharedBanner" class="shared-banner hidden">👀 这是 Ta 的测试结果 · <a href="?" style="color:inherit">点此参加测试</a></div>
+  <div class="result-hero">
+    <div class="archetype-badge" id="archetypeName">——</div>
+    <p class="archetype-desc" id="archetypeDesc">——</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">维度向量</div>
+    <div style="margin-bottom:1.4rem">
+      <div class="dim-axis"><span style="color:#c084fc">▲ 支配 Dominant</span><span style="color:#f472b6">服从 Submissive ▲</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:#c084fc">D <span id="val-d">0%</span></div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-d" style="background:linear-gradient(90deg,#7c3aed,#c084fc);width:0%"></div></div>
+        <div style="width:20px;text-align:center;color:var(--border);font-weight:700">·</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-s" style="background:linear-gradient(90deg,#f472b6,#db2777);width:0%"></div></div>
+        <div class="dim-label" style="color:#f472b6"><span id="val-s">0%</span> s</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.4rem">
+      <div class="dim-axis"><span style="color:#f87171">▲ 施虐 Sadist</span><span style="color:#38bdf8">受虐 Masochist ▲</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:#f87171">S <span id="val-sa">0%</span></div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-sa" style="background:linear-gradient(90deg,#dc2626,#f87171);width:0%"></div></div>
+        <div style="width:20px;text-align:center;color:var(--border);font-weight:700">·</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-m" style="background:linear-gradient(90deg,#0891b2,#38bdf8);width:0%"></div></div>
+        <div class="dim-label" style="color:#38bdf8"><span id="val-m">0%</span> M</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.4rem">
+      <div class="dim-axis"><span>纯上位 Top-only</span><span>Switch</span><span>纯下位 Bottom-only</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:var(--muted)">Switch</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-switch" style="background:linear-gradient(90deg,#d97706,#fbbf24);width:0%"></div></div>
+        <div class="dim-val" id="val-switch" style="color:#fbbf24">0%</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.4rem">
+      <div class="dim-axis"><span>隐性权力 Soft Power</span><span>极致权力 Hard Power</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:#e879f9">权力强度</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-pi" style="background:linear-gradient(90deg,#7c3aed,#e879f9,#f43f5e);width:0%"></div></div>
+        <div class="dim-val" id="val-pi" style="color:#e879f9">0%</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.4rem">
+      <div class="dim-axis"><span>轻触感官 Soft</span><span>极限感官 Hard</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:#fb923c">感官强度</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-si" style="background:linear-gradient(90deg,#16a34a,#34d399,#f97316,#dc2626);width:0%"></div></div>
+        <div class="dim-val" id="val-si" style="color:#fb923c">0%</div>
+      </div>
+    </div>
+    <div>
+      <div class="dim-axis"><span>无性倾向 Ace</span><span>有性倾向 Sexual</span></div>
+      <div class="dimension-row">
+        <div class="dim-label right" style="color:var(--muted)">性化度</div>
+        <div class="dim-bar-bg"><div class="dim-bar-fill" id="bar-sexual" style="background:linear-gradient(90deg,#6d28d9,#a78bfa,#f472b6);width:0%"></div></div>
+        <div class="dim-val" id="val-sexual" style="color:#a78bfa">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">伴侣性别偏好</div>
+    <div class="tag-row" id="genderPrefTags"></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">🏷️ 属性标签</div>
+    <div class="tag-row" id="resultTags"></div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--muted)" id="rarityLabel"></div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">属性雷达图</div>
+    <canvas id="radarCanvas" width="320" height="320"></canvas>
+  </div>
+
+  <div class="section-card">
+    <div class="section-label">🔗 分享结果</div>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem">分享给朋友，对方可直接查看你的完整结果</p>
+    <div class="share-row">
+      <input class="share-input" id="shareUrl" readonly>
+      <button class="copy-btn" id="copyBtn" onclick="copyShareUrl()">复制链接</button>
+    </div>
+  </div>
+
+  <button class="retake-btn" onclick="retakeTest()">↩ 重新测试</button>
+</div>
+
+<!-- STATS PAGE -->
+<div id="page-stats" class="hidden">
+  <div class="section-card">
+    <div class="section-label">📊 全局统计</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" id="statTotal" style="color:var(--accent)">0</div><div class="stat-lbl">总测试人次</div></div>
+      <div class="stat-card"><div class="stat-num" id="statToday" style="color:var(--accent2)">0</div><div class="stat-lbl">今日新增</div></div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">主类型分布</div>
+    <div id="archetypeDistribution"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">D/s 轴分布</div>
+    <div id="dsDistribution"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">S/M 轴分布</div>
+    <div id="smDistribution"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">性化度分布</div>
+    <div id="sexualDistribution"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">伴侣性别偏好分布</div>
+    <div id="genderDistribution"></div>
+  </div>
+  <p style="font-size:.75rem;color:var(--border);text-align:center;margin-top:.5rem">统计数据存储于本地浏览器，每次完成测试自动记录</p>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="hidden">
+  <div class="section-card">
+    <div class="section-label">关于本测试</div>
+    <p style="font-size:.9rem;color:var(--muted);line-height:1.9">
+      本测试通过 40 道情景/态度题，从六个独立维度评估你在 BDSM 关系中的属性倾向。<br><br>
+      这是一个<strong style="color:var(--text)">连续谱</strong>，而非二元分类——大多数人的属性会随伴侣、情绪、场景动态变化。测试结果仅供自我认知与娱乐参考，不是绝对标签。
+    </p>
+  </div>
+  <div class="section-card">
+    <div class="section-label">🔮 七大测量维度</div>
+    <div style="display:flex;flex-direction:column;gap:1.2rem;margin-top:.5rem">
+      <div><strong style="color:#c084fc">① D/s 轴 — 支配 / 服从</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你在关系中倾向于掌控主导权（Dominant），还是将控制权交出（Submissive）？衡量权力动态方向偏好。</p></div>
+      <div><strong style="color:#f87171">② S/M 轴 — 施虐 / 受虐</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你在感官刺激层面倾向于给予（Sadist）还是接受（Masochist）？独立于权力轴，是纯粹的感官偏好维度。</p></div>
+      <div><strong style="color:#fbbf24">③ Switch 轴 — 角色灵活度</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你会在不同伴侣/场景下切换 Top/Bottom 角色（Switch），还是有强烈的单一偏好？</p></div>
+      <div><strong style="color:#e879f9">④ 权力强度轴 — 隐性 / 极致权力</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你对权力动态「深度」的偏好——从场景化临时游戏，到渗透日常每个细节的 TPE（全权力转让）。独立于 D/s 方向。</p></div>
+      <div><strong style="color:#fb923c">⑤ 感官强度轴 — 轻触 / 极限感官</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你对身体感官刺激的偏好强度：从轻绑带/眼罩，到重度击打/边缘控制/极限场景。独立于权力轴。</p></div>
+      <div><strong style="color:#a78bfa">⑥ 性化轴 — 有性 / 无性</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你的 BDSM 倾向中性元素占多少比重？有些人偏向纯权力/感官游戏（Ace-coded），有些高度性化。</p></div>
+      <div><strong style="color:#38bdf8">⑦ 伴侣性别偏好</strong><p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">你对互动对象的性别/性别表达有无偏好？含男性、女性、非二元/均可、无偏好四类。</p></div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="section-label">🏷️ 17 种原型类型</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.82rem">
+      <div class="tag-row"><span class="tag tp">命令者</span><span style="color:var(--muted);font-size:.75rem">高D高Sad纯上</span></div>
+      <div class="tag-row"><span class="tag tpk">献祭者</span><span style="color:var(--muted);font-size:.75rem">高s高Mas纯下</span></div>
+      <div class="tag-row"><span class="tag tr" style="white-space:nowrap">荣主与利刃</span><span style="color:var(--muted);font-size:.75rem">极稀有双向</span></div>
+      <div class="tag-row"><span class="tag tp">驯服师</span><span style="color:var(--muted);font-size:.75rem">高D低感官</span></div>
+      <div class="tag-row"><span class="tag tpk">顺从者</span><span style="color:var(--muted);font-size:.75rem">高s低感官</span></div>
+      <div class="tag-row"><span class="tag tr">猎手</span><span style="color:var(--muted);font-size:.75rem">高Sad低D</span></div>
+      <div class="tag-row"><span class="tag tb">受难者</span><span style="color:var(--muted);font-size:.75rem">高Mas低s</span></div>
+      <div class="tag-row"><span class="tag ty">双面刃</span><span style="color:var(--muted);font-size:.75rem">Switch高强度</span></div>
+      <div class="tag-row"><span class="tag tg">守护者</span><span style="color:var(--muted);font-size:.75rem">高D低强度</span></div>
+      <div class="tag-row"><span class="tag tg">宠物</span><span style="color:var(--muted);font-size:.75rem">高s低强度</span></div>
+      <div class="tag-row"><span class="tag tp">仪式师</span><span style="color:var(--muted);font-size:.75rem">高D高权力深度Ace</span></div>
+      <div class="tag-row"><span class="tag tb">沉默者</span><span style="color:var(--muted);font-size:.75rem">高Mas高感官Ace</span></div>
+      <div class="tag-row"><span class="tag ty">混沌体</span><span style="color:var(--muted);font-size:.75rem">高Switch流动</span></div>
+      <div class="tag-row"><span class="tag tpk">感官诗人</span><span style="color:var(--muted);font-size:.75rem">高性化低权力</span></div>
+      <div class="tag-row"><span class="tag tb">空灵者</span><span style="color:var(--muted);font-size:.75rem">低性化低感官</span></div>
+      <div class="tag-row"><span class="tag tr">烈焰核</span><span style="color:var(--muted);font-size:.75rem">极稀有双向极端</span></div>
+      <div class="tag-row"><span class="tag tg">观察者</span><span style="color:var(--muted);font-size:.75rem">各维度低探索期</span></div>
+    </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ─────────────────────────────────────────────────
+// QUESTIONS DATA  (v2 — revised per feedback)
+// 维度说明：
+//   d   = Dominant 上位/支配
+//   sr  = Submissive 下位/服从
+//   sad = Sadist 施虐
+//   mas = Masochist 受虐
+//   sw  = Switch 角色灵活
+//   pi  = Power Intensity 权力强度（新）
+//   si  = Sensation Intensity 感官强度
+//   sex = 性化度
+//   gp  = 性别偏好
+// ─────────────────────────────────────────────────
+const Q = [
+  // ── D/s 轴 (Q1-8) ──────────────────────────────
+  {id:1,t:"当你和亲近的人产生分歧时，你更倾向于……",
+   o:["坚定地引导对方接受我的判断","倾向妥协，让对方来做决定","视情况而定","尽量回避决策"],
+   sc:{d:[3,0,1,0],sr:[0,3,1,0]}},
+
+  {id:2,t:"在关系中，哪种状态让你感到最有安全感？",
+   o:["我掌握着节奏和走向","有人告诉我该怎么做、在哪里","两种都可以，取决于对象","不需要权力结构"],
+   sc:{d:[3,0,1,0],sr:[0,3,1,0]}},
+
+  // Q3 修订：加「无此想象」选项，改成5选1
+  {id:3,t:"以下哪个场景最接近你对「理想互动」的想象？",
+   o:["掌控全局，对方完全听从我的引导","完全放弃抵抗，交出主动权","在不同关系中扮演不同角色","平等互动，无明显权力差","我对这类场景没有特别想象"],
+   sc:{d:[3,0,1,0,0],sr:[0,3,0,1,0],sw:[0,0,3,0,0]}},
+
+  {id:4,t:"当对方完全依赖你并听从你的指示时，你感觉……",
+   o:["非常享受，这让我兴奋","有些不安，担心责任太重","偶尔可以，但不想常态化","对我没什么特别感觉"],
+   sc:{d:[3,0,1,0]}},
+
+  {id:5,t:"被对方完全掌控、无力反抗的想象让你……",
+   o:["感到恐惧或强烈不适","感到隐隐的兴奋和安心","有些吸引力，但需要极高信任","无感或无此想象"],
+   sc:{sr:[0,3,2,0]}},
+
+  {id:6,t:"关于规则和仪式感，你更像是……",
+   o:["喜欢制定规则并看对方遵守","喜欢有规则可以遵循和依附","规则可有可无","规则让我感到束缚"],
+   sc:{d:[3,0,0,0],sr:[0,3,0,0]}},
+
+  {id:7,t:"「照顾并保护一个完全信任你的人」让你……",
+   o:["感到深刻满足和使命感","这个角色让我感到沉重","可以，但我也想被这样对待","更倾向被照顾和保护"],
+   sc:{d:[3,0,1,0],sr:[0,0,0,2]}},
+
+  // Q8 修订：加「王与利剑」风格选项
+  {id:8,t:"你理想中的支配/服从关系，最接近以下哪种意象？",
+   o:["执棋者与棋盘——我运筹帷幄，一切尽在掌握","荣耀之主与其所依赖的锋刃——彼此成就、彼此归属","猎人与自愿落入陷阱的猎物","主人与宠物——权力差极大但充满温柔"],
+   sc:{d:[3,2,2,2],sr:[0,2,2,3],pi:[3,2,1,0]}},
+
+  // ── S/M 轴 (Q9-16) ──────────────────────────────
+  {id:9,t:"对于疼痛，你的直觉反应是……",
+   o:["给予时感到强烈满足感","接受时有一种奇妙的释放感","两者都有些吸引力","疼痛对我没有特殊吸引力"],
+   sc:{sad:[3,0,1,0],mas:[0,3,1,0]}},
+
+  // Q10 修订：改掉「让我不舒服」的措辞，提供更多角度
+  {id:10,t:"互动后对方身上留有印记（绳痕、抓痕等），你的感受是……",
+   o:["我是留下印记的人，那是我在场的证明","我身上留有印记，像是被珍视的印章","印记本身对我意义不大，是过程重要","我对这个场景没有感觉或兴趣"],
+   sc:{sad:[3,0,0,0],mas:[0,3,0,0],si:[2,2,0,0]}},
+
+  {id:11,t:"使用或被使用约束（如绳缚）时，你更想处于哪方？",
+   o:["施加约束的一方","被约束的一方","都想体验","对这个场景不感兴趣"],
+   sc:{sad:[2,0,1,0],mas:[0,2,1,0],sw:[0,0,2,0]}},
+
+  {id:12,t:"你幻想过对伴侣施加某种强烈刺激并凝视对方反应吗？",
+   o:["是的，那种凝视让我着迷","我更倾向于自己是接受方","两种都有过幻想","没有，这不吸引我"],
+   sc:{sad:[3,0,1,0],mas:[0,2,1,0]}},
+
+  {id:13,t:"「臣服感」（surrender）——把主动权彻底交出——是否对你有吸引力？",
+   o:["没什么吸引力，我喜欢主导","非常有吸引力，感到奇妙的释放","特定场景/特定对象下有","不确定，未曾深想过"],
+   sc:{mas:[0,3,1,0],sad:[2,0,0,0],sr:[0,2,1,0]}},
+
+  {id:14,t:"「苦痛即愉悦」这个概念，你的第一反应？",
+   o:["我能理解——我给予时能感受到这种张力","我能理解——我接受时能感受到这种张力","理智上理解，但不是我的取向","完全超出我的体验范围"],
+   sc:{sad:[3,0,0,0],mas:[0,3,0,0]}},
+
+  {id:15,t:"你对「羞辱/贬低」或「赞美/奉承」类语言刺激……",
+   o:["喜欢对对方使用，享受看到对方反应","接受时感到强烈情绪波动（正向）","偶尔都有吸引力","对此无感或抗拒"],
+   sc:{sad:[3,0,1,0],mas:[0,3,1,0]}},
+
+  {id:16,t:"「完全掌控对方感受」vs「将感受完全交出」，你更被哪个吸引？",
+   o:["掌控对方的感受","将自己的感受完全交出","两者同等吸引","都不特别吸引我"],
+   sc:{sad:[3,0,1,0],mas:[0,3,1,0]}},
+
+  // ── Switch 轴 (Q17-20) ──────────────────────────
+  // Q17 修订：加「分人但不分场景」选项
+  {id:17,t:"关于角色切换，以下哪个描述最像你？",
+   o:["从未有过这个念头，我的偏好非常固定","和不同的人可以建立不同角色，但很难和同一人互换","角色取决于场景，同一人也可以切换","我自由游走在两种角色之间，这本身就是乐趣"],
+   sc:{sw:[0,1,2,3]}},
+
+  {id:18,t:"如果理想伴侣希望你扮演与习惯相反的角色……",
+   o:["我会拒绝，这超出我的舒适区","偶尔可以尝试，但需要磨合","完全取决于对方是谁，对的人能让我做任何尝试","我会很乐意，切换对我来说相当自然"],
+   sc:{sw:[0,1,2,3]}},
+
+  {id:19,t:"你觉得同一段关系中 Top 和 Bottom 可以互换吗？",
+   o:["不行，角色定下来就应该稳定","理论上可以但实践中很难，需要极高默契","完全可以，灵活性反而是亲密度的体现","我没有强烈看法，都行"],
+   sc:{sw:[0,1,3,1]}},
+
+  // Q20 修订：加「好玩但难持续、取决于对方」选项
+  {id:20,t:"当你尝试过「不惯常角色」后，你的感受是……",
+   o:["明显不适，很快想切换回去","觉得好玩，但很难持续——能否持续完全取决于对方","需要时间适应，但偶尔的新鲜感不错","感到某种解放，发现了自己的另一面"],
+   sc:{sw:[0,2,1,3]}},
+
+  // ── 权力强度轴 PI (Q21-24) ──────────────────────
+  // 新维度：专注于权力动态的「深度/烈度」，与感官强度分离
+  {id:21,t:"你对权力动态的「深度」偏好是……",
+   o:["隐约的主导/服从就够了，不需要明确化","明确的角色分工，但不需要 24/7 贯穿日常","强烈的权力落差是核心，这让我感到真实","我追求的是那种权力差渗透进每一个细节的状态"],
+   sc:{pi:[0,1,2,3],d:[1,1,2,2]}},
+
+  {id:22,t:"「完全掌控」或「完全被掌控」的场景，你希望它……",
+   o:["限定在特定时间段内，结束就恢复正常","偶尔进入状态，日常中保持平等","权力关系在关系中长期存在，是我们之间的默契","无缝嵌入关系的每个层面，成为一种生活方式"],
+   sc:{pi:[0,1,2,3]}},
+
+  {id:23,t:"对于「命令与服从」，你认为它的意义在于……",
+   o:["场景化的游戏体验，进入和退出都很轻松","建立信任和亲密感的特殊方式","一种揭示真实权力关系的语言，不只是游戏","权力的真实呈现，没有它这段关系就缺失了什么"],
+   sc:{pi:[0,1,2,3]}},
+
+  {id:24,t:"场景结束后的 aftercare（事后陪伴/安抚），你觉得……",
+   o:["对方需要什么我就给什么，这是我的责任","温柔地确认对方状态就够了","aftercare 本身也是权力关系延续的一部分","深度陪伴让我感到这段体验才真正完整"],
+   sc:{pi:[1,1,2,3],d:[2,1,0,0],sr:[0,0,1,2]}},
+
+  // ── 感官强度轴 SI (Q25-28) ──────────────────────
+  {id:25,t:"你对感官刺激（痛、绑、温度等）的整体偏好是？",
+   o:["轻柔的触觉和情感刺激就够了","中等强度，有一定身体感知","强烈的生理刺激，我喜欢感受到它的存在","越极端越好，强度是我需要的那种存在感"],
+   sc:{si:[0,1,2,3]}},
+
+  {id:26,t:"以下哪类活动最吸引你？（感官层面）",
+   o:["轻捆绑、温柔眼罩、情感引导","鞭打、蜡烛、服从训练","重度击打、感官剥夺、强制边缘","极限场景、高强度刺激、挑战身体极限"],
+   sc:{si:[0,1,2,3]}},
+
+  {id:27,t:"场景结束后的身体状态，你希望是……",
+   o:["完好无损，感官刺激不是我的重点","轻微痕迹，是一种温和的回忆","明显的印记或疲惫感，证明真实发生了","需要恢复时间的程度——这才叫「到位」"],
+   sc:{si:[0,1,2,3]}},
+
+  {id:28,t:"如果有一次完全安全、风险可控的高强度体验机会，你会……",
+   o:["不感兴趣，强度本身对我没吸引力","有点好奇，但会先选较温和的版本","愿意去探索，边界可以在实践中确认","期待，强度正是我需要的那种真实感"],
+   sc:{si:[0,1,2,3]}},
+
+  // ── 性化轴 (Q29-32) ─────────────────────────────
+  {id:29,t:"对你来说，BDSM 互动与性行为……",
+   o:["可以完全分开，权力/感官游戏本身就是目的","偶尔结合，但两者独立也没问题","通常会交织在一起，很难分开","没有性化元素的 BDSM 对我来说意义大打折扣"],
+   sc:{sex:[0,1,3,4]}},
+
+  {id:30,t:"与 BDSM 伴侣建立关系时，性吸引力……",
+   o:["不重要，精神/权力连接才是核心","有一定作用但不是决定性因素","相当重要，会影响我的投入程度","是前提，没有它我很难建立 BDSM 关系"],
+   sc:{sex:[0,1,2,3]}},
+
+  // Q31 修订：精简问法，不再重复性化问题
+  {id:31,t:"「去性化的 BDSM」（纯权力动态、纯感官、不涉及性）让你……",
+   o:["感到这是完整的，本来就不需要性的成分","觉得缺了点什么，但可以接受","会自然地把它引向性化，这是我的本能","让我困惑——没有性的 BDSM 对我来说不完整"],
+   sc:{sex:[0,1,2,3]}},
+
+  {id:32,t:"你在场景中体验到最强感受的时刻，通常是……",
+   o:["纯粹的权力落差带来的那种「被看见」感","感官刺激的峰值时刻","权力与感官同时达到顶点","与性融合时——这是我最真实的状态"],
+   sc:{sex:[0,0,1,3],pi:[2,0,1,0],si:[0,2,1,0]}},
+
+  // ── 性别偏好 (Q33-36) ────────────────────────────
+  {id:33,t:"在 BDSM 互动中，对方的生理性别……",
+   o:["偏向男性","偏向女性","我更在意性别表达而非生理性别","对我完全没有影响，我不会因此有所偏好"],
+   sc:{gp:['male','female','nb','any']}},
+
+  // Q35 修订：拆分「气质偏好」和「性别偏好」为两问，避免逻辑混乱
+  {id:34,t:"最让你心动的气质类型（BDSM 语境）？（可能与性别无关）",
+   o:["强势、克制、带有掌控感的气质","柔弱、顺从、带有依赖感的气质","雌雄莫辨、流动感、打破性别框架的气质","气场和状态比任何固定类型都重要"],
+   sc:{gp:['male','female','nb','any']}},
+
+  {id:35,t:"假如你在 BDSM 语境下对某人产生了强烈吸引，最核心的原因往往是……",
+   o:["他们的生理性别/外形符合我的偏好","他们展现出了我渴望的权力/服从状态","他们的气场和能量让我感到「对」","以上都有，缺一不可"],
+   sc:{gp:['male','any','nb','any'],d:[0,2,0,0],sr:[0,2,0,0]}},
+
+  {id:36,t:"你是否在意对方是否认同自己的性别（跨性别/非二元）？",
+   o:["不在意，我对所有性别认同开放","有一定偏好，但不会是决定性因素","性别认同本身对我有特殊吸引力（包括非二元等）","我偏向顺性别者，这对我来说更有吸引力"],
+   sc:{gp:['any','any','nb','cis']}},
+
+  // ── 综合 / 元题 (Q37-40) ────────────────────────
+  {id:37,t:"你觉得自己对 BDSM 的兴趣主要来自……",
+   o:["对权力动态的着迷——谁掌控、谁服从","对感官刺激的渴望——身体感知的边界","对深度信任和情感连接的渴望","纯粹的探索欲和好奇心"],
+   sc:{d:[2,0,1,0],pi:[2,0,0,0],sad:[0,2,0,0],mas:[0,2,0,0]}},
+
+  {id:38,t:"你认为一段理想 BDSM 关系的核心是……",
+   o:["清晰的权力结构和角色定位","双方真实的信任与情感深度","感官体验的探索与共享","可以自由定义的流动关系，不需要固定框架"],
+   sc:{pi:[3,0,0,0],d:[2,1,0,0],sr:[2,1,0,0],sw:[0,0,0,3]}},
+
+  {id:39,t:"你在现实中实践过 BDSM 相关内容吗？",
+   o:["是的，有较多经验","尝试过一些基础内容","只停留在幻想/研究层面","这是我第一次认真了解这些"],
+   sc:{si:[2,1,0,0],pi:[1,0,0,0]}},
+
+  {id:40,t:"完成测试后，你最想知道的是……",
+   o:["我的类型定位和属性标签","和社区平均值的对比","和特定 Ta 的兼容性","只是来玩玩的，没有特别期待"],
+   sc:{}}
+];
+
+// ─────────────────────────────────────────────────
+// ARCHETYPES  (v2 — 更有气场的描述，独特感↑)
+// ─────────────────────────────────────────────────
+const ARCHETYPES = {
+  '命令者':{
+    desc:'你是那种走进房间就会让空气改变的人。你不需要抬高嗓门——你的存在本身就是规则。高度支配，精准施虐，你知道自己要什么，也知道如何让对方心甘情愿地给。权力在你手里不是暴力，是艺术。',
+    tags:['dominant','sadist','top-only','rule-setter','high-control'],
+    rarity:'稀有 · 约 6% 的测试者'
+  },
+  '献祭者':{
+    desc:'你是那种甘愿将自己整个交出去的人，不是因为弱，而是因为深邃到可以承受那种重量。你的臣服不是溃败，是一种主动的、精密的、极度自我清醒的放弃。很少有人有勇气走到你这个程度。',
+    tags:['submissive','masochist','bottom-only','surrender','depth'],
+    rarity:'稀有 · 约 7% 的测试者'
+  },
+  '荣主与利刃':{
+    desc:'你不是要征服，你是要缔结。你与伴侣之间是一种彼此成就的权力契约——你是那把锋利到极致的利刃，也是令利刃存在才有意义的持有者。这种关系不是谁高谁低，而是共同创造出某种普通关系里不存在的东西。',
+    tags:['high-power','mutual','intense-dynamic','co-creation','rare-bond'],
+    rarity:'极稀有 · 约 3% 的测试者'
+  },
+  '驯服师':{
+    desc:'你是那种用规则塑造人的人。你的支配不依赖疼痛，而是依赖洞察力、耐心，和一种难以言说的精准——你知道怎么让对方在你的框架里变成最好的自己。这需要才华，而你有。',
+    tags:['dominant','soft-power','psychological','trainer','precise'],
+    rarity:'较稀有 · 约 9% 的测试者'
+  },
+  '顺从者':{
+    desc:'你给对方的服从是真正的礼物——不是被迫，不是表演，而是一种主动的选择。你清楚自己的边界，你只对少数人打开。当你真正信任一个人并臣服时，那个人应该知道自己有多幸运。',
+    tags:['submissive','soft','selective','intentional','trust-first'],
+    rarity:'常见 · 约 14% 的测试者'
+  },
+  '猎手':{
+    desc:'你不在乎头衔，你在乎的是那个当下——观察、施予、凝视对方在你的手下颤抖或沉默。你是专注的给予者，不需要权力架构来支撑自己，感官本身就是你的语言。',
+    tags:['sadist','sensation-giver','present','independent','observer'],
+    rarity:'较稀有 · 约 8% 的测试者'
+  },
+  '受难者':{
+    desc:'你在承受中找到了一种独特的完整感——不是因为你脆弱，而是因为你强大到可以容纳那种强度。痛感、束缚、极限，对你而言是通往某种深处的入口。这是少数人才敢走的路。',
+    tags:['masochist','sensation-receiver','endurance','inner-strength','depth'],
+    rarity:'较稀有 · 约 10% 的测试者'
+  },
+  '双面刃':{
+    desc:'你既知道掌权的感觉，也知道臣服的感觉，而且两种你都爱。你是少数真正理解「那条线两侧」的人，也是最难被定义的人。你不会在一种角色里待太久——不是因为你不坚定，而是因为你欲望的边界比别人都宽。',
+    tags:['switch','hard-intensity','both-sides','unpredictable','high-ceiling'],
+    rarity:'稀有 · 约 7% 的测试者'
+  },
+  '守护者':{
+    desc:'你的支配是温柔的，但温柔不代表软弱。你用庇护、引导、陪伴来行使权力。你的伴侣在你的存在下感到安全，而那种安全感是最深沉的控制——你不需要强迫，只需要在那里。',
+    tags:['dominant','caretaker','protective','low-intensity','deep-bond'],
+    rarity:'较常见 · 约 11% 的测试者'
+  },
+  '宠物':{
+    desc:'你喜欢服从，但以你自己的方式——温柔的、有些顽皮的、带着一点点主动撒娇的气息。你不需要强烈刺激来确认联结，你需要的是被看见、被珍视、被持续关注。这听起来简单，却只有少数人真的懂你。',
+    tags:['submissive','petspace','affectionate','soft','presence-seeker'],
+    rarity:'较常见 · 约 12% 的测试者'
+  },
+  '仪式师':{
+    desc:'对你而言，这不是游戏，是仪式。你追求的是权力本身带来的那种庄严感——去性化的、精密的、近乎神圣的支配体验。你是少数真正把 BDSM 当成一种生活美学来实践的人，而不是调味品。',
+    tags:['dominant','ace-coded','ritual','high-power','aesthetic'],
+    rarity:'极稀有 · 约 4% 的测试者'
+  },
+  '沉默者':{
+    desc:'你在强烈刺激中寻找的不是快感，而是某种更深的东西——存在感，或者释放。你接受极限，但不为了表演，是为了触碰某个平时抵达不了的自己。你的 BDSM 内向而深邃，很少有人真正看懂你。',
+    tags:['masochist','ace-coded','introspective','hard','depth-seeker'],
+    rarity:'极稀有 · 约 4% 的测试者'
+  },
+  '混沌体':{
+    desc:'你是最难被归类的那种人，也可能是最自由的。你在各种角色之间流动，不是因为你没想清楚，而是因为你的欲望不肯被一个标签装下。你会是所有人里体验最丰富的，前提是遇到能跟上你的人。',
+    tags:['switch','fluid','adaptive','curious','undefined-by-design'],
+    rarity:'较稀有 · 约 8% 的测试者'
+  },
+  '感官诗人':{
+    desc:'对你而言，权力结构是背景，感官体验才是主角。你用身体体验世界，用刺激写诗。你的 BDSM 是高度感官化、高度性化的——你不在乎谁上谁下，你在乎的是那种身体与身体之间难以名状的共振。',
+    tags:['sexual','sensation-first','erotic','non-hierarchical','body-focused'],
+    rarity:'较常见 · 约 10% 的测试者'
+  },
+  '空灵者':{
+    desc:'你对 BDSM 的兴趣更接近一种情感哲学，而非感官追求。你在权力动态和深度信任里寻找的是那种极少数人才能给你的「被完全理解」的感觉。你不需要强度，你需要深度——而深度比强度难多了。',
+    tags:['ace-coded','emotional','soft','connection-first','rare-need'],
+    rarity:'稀有 · 约 6% 的测试者'
+  },
+  '烈焰核':{
+    desc:'你是双向极端者——既渴望给予，也渴望承受，且两者都要到极致。这非常罕见，因为大多数人只能彻底理解其中一侧。你内部住着一场持续的对话，而那场对话让你成为了一个极其难以满足、也极其难以忘记的人。',
+    tags:['sadist','masochist','hard','both-extremes','rare-duality'],
+    rarity:'极稀有 · 约 3% 的测试者'
+  },
+  '观察者':{
+    desc:'你目前对这些维度还没有形成强烈的固定偏好——这不是缺乏，这是一种开放。你正处于认识自己欲望的最早期阶段，而愿意来做这个测试本身，已经是很多人一辈子都不会迈出的那一步。',
+    tags:['curious','exploring','open','early-stage','no-fixed-type'],
+    rarity:'约 8% 的测试者'
+  }
+};
+
+// ─────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────
+let answers = {};
+let currentTab = 'test';
+
+// ─────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────
+function init() {
+  renderQuestions();
+  const params = new URLSearchParams(window.location.search);
+  const r = params.get('r');
+  if (r) {
+    const data = safeDecodeResult(r);
+    if (data) showSharedResult(data);
+    else renderQuestions();
+  }
+}
+
+function renderQuestions() {
+  const c = document.getElementById('questions-container');
+  c.innerHTML = '';
+  Q.forEach((q, qi) => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.id = 'qb-' + q.id;
+    const gridClass = (q.id >= 33 && q.id <= 36) ? 'gender-grid' : '';
+    block.innerHTML = `<div class="q-num">Q${qi+1} / 40</div><div class="q-text">${q.t}</div><div class="options ${gridClass}">${
+      q.o.map((opt, oi) => `<button class="opt-btn" id="opt-${q.id}-${oi}" onclick="pick(${q.id},${oi})">${opt}</button>`).join('')
+    }</div>`;
+    c.appendChild(block);
+  });
+}
+
+function pick(qid, oi) {
+  const q = Q.find(x => x.id === qid);
+  q.o.forEach((_, i) => {
+    const b = document.getElementById(`opt-${qid}-${i}`);
+    b.className = 'opt-btn';
+  });
+  const btn = document.getElementById(`opt-${qid}-${oi}`);
+  btn.className = `opt-btn sel${oi}`;
+  answers[qid] = oi;
+  updateProgress();
+  setTimeout(() => {
+    btn.scrollIntoView({behavior:'smooth', block:'center'});
+  }, 50);
+}
+
+function updateProgress() {
+  const done = Object.keys(answers).length;
+  const pct = Math.round(done / Q.length * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} / ${Q.length} 题已完成`;
+  document.getElementById('submitBtn').disabled = done < Q.length;
+}
+
+// ─────────────────────────────────────────────────
+// SCORING
+// ─────────────────────────────────────────────────
+function calcScores() {
+  let d=0,sr=0,sad=0,mas=0,sw=0,pi=0,si=0,sex=0;
+  let gp={male:0,female:0,nb:0,any:0,cis:0};
+  Q.forEach(q => {
+    const oi = answers[q.id];
+    if (oi === undefined) return;
+    const s = q.sc;
+    if (s.d)   d   += s.d[oi]   || 0;
+    if (s.sr)  sr  += s.sr[oi]  || 0;
+    if (s.sad) sad += s.sad[oi] || 0;
+    if (s.mas) mas += s.mas[oi] || 0;
+    if (s.sw)  sw  += s.sw[oi]  || 0;
+    if (s.pi)  pi  += s.pi[oi]  || 0;
+    if (s.si)  si  += s.si[oi]  || 0;
+    if (s.sex) sex += s.sex[oi] || 0;
+    if (s.gp) {
+      const key = s.gp[oi];
+      if (key === 'any') gp.any += 2;
+      else if (key) gp[key] = (gp[key]||0) + 3;
+    }
+  });
+  const n = (v, max) => Math.min(100, Math.max(0, Math.round(v / max * 100)));
+  const dPct   = n(d,   27);
+  const sPct   = n(sr,  24);
+  const sadPct = n(sad, 24);
+  const masPct = n(mas, 24);
+  const swPct  = n(sw,  12);
+  const piPct  = n(pi,  15);  // 权力强度，满分~15
+  const siPct  = n(si,  12);  // 感官强度，满分~12
+  const sexPct = n(sex, 18);
+  const gpKeys = ['male','female','nb','any','cis'];
+  const gpMax  = Math.max(...gpKeys.map(k => gp[k]||0), 1);
+  const gpPct  = {};
+  gpKeys.forEach(k => gpPct[k] = Math.round((gp[k]||0)/gpMax*100));
+  return {dPct, sPct, sadPct, masPct, swPct, piPct, siPct, sexPct, gpPct};
+}
+
+function getArchetype(sc) {
+  const {dPct, sPct, sadPct, masPct, swPct, piPct, siPct, sexPct} = sc;
+  const D=dPct>55, S=sPct>55, Sad=sadPct>55, Mas=masPct>55;
+  const Sw=swPct>50, HardPi=piPct>65, HardSi=siPct>60;
+  const Sexual=sexPct>60, Ace=sexPct<30;
+  // 极稀有类型优先判定
+  if (Sad && Mas && HardSi) return '烈焰核';
+  if (D && S && piPct>70 && swPct>40) return '荣主与利刃';
+  if (D && HardPi && Ace)  return '仪式师';
+  if (Mas && HardSi && Ace)return '沉默者';
+  // 核心类型
+  if (D && Sad && !Sw)   return '命令者';
+  if (S && Mas && !Sw)   return '献祭者';
+  if (D && !Sad && !HardSi) return piPct>50?'驯服师':'守护者';
+  if (S && !Mas && !HardSi) return piPct>50?'顺从者':'宠物';
+  if (Sad && !D)         return '猎手';
+  if (Mas && !S)         return '受难者';
+  // Switch 类型
+  if (Sw && (HardPi||HardSi)) return '双面刃';
+  if (Sw)                return '混沌体';
+  // 感官/性化类型
+  if (Ace && !HardSi)    return '空灵者';
+  if (Sexual && !D && !S)return '感官诗人';
+  return '观察者';
+}
+
+// ─────────────────────────────────────────────────
+// SUBMIT & DISPLAY RESULT
+// ─────────────────────────────────────────────────
+function submitTest() {
+  const sc = calcScores();
+  const archName = getArchetype(sc);
+  displayResult(sc, archName, false);
+  saveStats(sc, archName);
+}
+
+function displayResult(sc, archName, isShared) {
+  document.getElementById('page-test').classList.add('hidden');
+  const rp = document.getElementById('page-result');
+  rp.classList.remove('hidden');
+
+  if (isShared) document.getElementById('sharedBanner').classList.remove('hidden');
+  else document.getElementById('sharedBanner').classList.add('hidden');
+
+  document.getElementById('archetypeName').textContent = archName;
+  const arch = ARCHETYPES[archName] || ARCHETYPES['观察者'];
+  document.getElementById('archetypeDesc').textContent = arch.desc;
+
+  setTimeout(() => {
+    setBar('bar-d',      sc.dPct,   'val-d');
+    setBar('bar-s',      sc.sPct,   'val-s');
+    setBar('bar-sa',     sc.sadPct, 'val-sa');
+    setBar('bar-m',      sc.masPct, 'val-m');
+    setBar('bar-switch', sc.swPct,  'val-switch');
+    setBar('bar-pi',     sc.piPct,  'val-pi');
+    setBar('bar-si',     sc.siPct,  'val-si');
+    setBar('bar-sexual', sc.sexPct, 'val-sexual');
+  }, 80);
+
+  // Gender pref tags
+  const gpC = document.getElementById('genderPrefTags');
+  gpC.innerHTML = '';
+  const gpLabels = {male:'偏好男性',female:'偏好女性',nb:'偏好非二元',any:'无性别偏好',cis:'顺性别偏好'};
+  const gpCls = {male:'tb',female:'tpk',nb:'tp',any:'tg',cis:'ty'};
+  const sorted = Object.entries(sc.gpPct).filter(([,v])=>v>25).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  if (sorted.length === 0) {
+    gpC.innerHTML = '<span class="tag tg">无明显性别偏好</span>';
+  } else {
+    sorted.forEach(([k,v]) => {
+      const t = document.createElement('span');
+      t.className = `tag ${gpCls[k]}`;
+      t.textContent = `${gpLabels[k]}  ${v}%`;
+      gpC.appendChild(t);
+    });
+  }
+
+  // Archetype tags
+  const tC = document.getElementById('resultTags');
+  tC.innerHTML = '';
+  const tCls = ['tp','tpk','tr','tb','ty','tg'];
+  arch.tags.forEach((tag, i) => {
+    const t = document.createElement('span');
+    t.className = `tag ${tCls[i%tCls.length]}`;
+    t.textContent = tag;
+    tC.appendChild(t);
+  });
+
+  // Rarity
+  const rarityEl = document.getElementById('rarityLabel');
+  if (rarityEl && arch.rarity) {
+    rarityEl.innerHTML = `✦ ${arch.rarity}`;
+  }
+
+  // Share URL
+  const encoded = encodeResult(sc, archName);
+  const url = window.location.origin + window.location.pathname + '?r=' + encoded;
+  document.getElementById('shareUrl').value = url;
+
+  setTimeout(() => drawRadar(sc), 300);
+}
+
+function setBar(barId, pct, valId) {
+  const b = document.getElementById(barId);
+  if (b) b.style.width = pct + '%';
+  const v = document.getElementById(valId);
+  if (v) v.textContent = pct + '%';
+}
+
+// ─────────────────────────────────────────────────
+// RADAR
+// ─────────────────────────────────────────────────
+function drawRadar(sc) {
+  const canvas = document.getElementById('radarCanvas');
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const displayW = Math.min(canvas.parentElement.clientWidth - 32, 320);
+  canvas.style.width = displayW + 'px';
+  canvas.style.height = displayW + 'px';
+  canvas.width = displayW * dpr;
+  canvas.height = displayW * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = displayW, H = displayW;
+  const cx = W/2, cy = H/2, R = Math.max(40, W * 0.35);
+  ctx.clearRect(0, 0, W, H);
+  const dims = [
+    {label:'Dominant',  val:sc.dPct/100,   color:'#c084fc'},
+    {label:'Sadist',    val:sc.sadPct/100,  color:'#f87171'},
+    {label:'Pwr·Depth', val:sc.piPct/100,   color:'#e879f9'},
+    {label:'Sensation', val:sc.siPct/100,   color:'#fb923c'},
+    {label:'Sexual',    val:sc.sexPct/100,  color:'#a78bfa'},
+    {label:'Masochist', val:sc.masPct/100,  color:'#38bdf8'},
+    {label:'Submissive',val:sc.sPct/100,    color:'#f472b6'},
+  ];
+  const N = dims.length;
+  const angle = i => (i/N)*Math.PI*2 - Math.PI/2;
+  const pt = (i, r) => [cx + Math.cos(angle(i))*r, cy + Math.sin(angle(i))*r];
+
+  // Grid rings
+  [.25,.5,.75,1].forEach(f => {
+    ctx.beginPath();
+    dims.forEach((_,i) => { const [x,y]=pt(i,R*f); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+    ctx.closePath();
+    ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.stroke();
+  });
+  // Spokes
+  dims.forEach((_,i) => {
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    const [x,y]=pt(i,R); ctx.lineTo(x,y);
+    ctx.strokeStyle='rgba(255,255,255,0.09)'; ctx.lineWidth=1; ctx.stroke();
+  });
+  // Data shape
+  ctx.beginPath();
+  dims.forEach((d,i) => { const [x,y]=pt(i,R*d.val); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+  ctx.closePath();
+  const gr = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  gr.addColorStop(0,'rgba(192,132,252,0.5)'); gr.addColorStop(1,'rgba(244,114,182,0.08)');
+  ctx.fillStyle=gr; ctx.fill();
+  ctx.strokeStyle='#c084fc'; ctx.lineWidth=2; ctx.stroke();
+  // Points & labels
+  dims.forEach((d,i) => {
+    const [x,y]=pt(i,R*d.val);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=d.color; ctx.fill();
+    const [lx,ly]=pt(i,R+Math.max(16,W*0.075));
+    ctx.fillStyle='#94a3b8'; ctx.font=`${Math.max(9,W*0.03)}px system-ui`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(d.label,lx,ly);
+  });
+  // Switch center
+  ctx.fillStyle='#fbbf24'; ctx.font=`bold ${Math.max(9,W*0.035)}px system-ui`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('Switch', cx, cy-7);
+  ctx.fillText(sc.swPct+'%', cx, cy+7);
+}
+
+// ─────────────────────────────────────────────────
+// SHARE / ENCODE / DECODE
+// ─────────────────────────────────────────────────
+function encodeResult(sc, archName) {
+  const data = {
+    v:3, d:sc.dPct, s:sc.sPct, sa:sc.sadPct, m:sc.masPct,
+    sw:sc.swPct, pi:sc.piPct, si:sc.siPct, sx:sc.sexPct,
+    gp:sc.gpPct, a:archName
+  };
+  try { return btoa(unescape(encodeURIComponent(JSON.stringify(data)))); }
+  catch(e) { return ''; }
+}
+
+function safeDecodeResult(encoded) {
+  try { return JSON.parse(decodeURIComponent(escape(atob(encoded)))); }
+  catch(e) { return null; }
+}
+
+function showSharedResult(data) {
+  if (!data || !data.a) return;
+  const sc = {
+    dPct:data.d||0, sPct:data.s||0, sadPct:data.sa||0, masPct:data.m||0,
+    swPct:data.sw||0,
+    piPct:data.pi!==undefined ? data.pi : (data.i||0),  // 兼容旧版v2
+    siPct:data.si||0, sexPct:data.sx||0, gpPct:data.gp||{}
+  };
+  switchTab('test');
+  displayResult(sc, data.a, true);
+}
+
+// ─────────────────────────────────────────────────
+// COPY
+// ─────────────────────────────────────────────────
+function copyShareUrl() {
+  const input = document.getElementById('shareUrl');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(input.value).then(() => flashCopied());
+  } else {
+    input.select(); document.execCommand('copy'); flashCopied();
+  }
+}
+function flashCopied() {
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '✓ 已复制'; btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = '复制链接'; btn.classList.remove('copied'); }, 2000);
+}
+
+// ─────────────────────────────────────────────────
+// RETAKE
+// ─────────────────────────────────────────────────
+function retakeTest() {
+  answers = {};
+  document.getElementById('page-result').classList.add('hidden');
+  document.getElementById('page-test').classList.remove('hidden');
+  switchTab('test');
+  renderQuestions();
+  updateProgress();
+  window.scrollTo(0,0);
+  history.replaceState(null,'',window.location.pathname);
+}
+
+// ─────────────────────────────────────────────────
+// STATS (localStorage)
+// ─────────────────────────────────────────────────
+const STATS_KEY = 'bdsm_stats_v2';
+const TODAY = new Date().toISOString().slice(0,10);
+
+function loadStats() {
+  try { return JSON.parse(localStorage.getItem(STATS_KEY)) || createEmptyStats(); }
+  catch(e) { return createEmptyStats(); }
+}
+function saveToLS(s) { localStorage.setItem(STATS_KEY, JSON.stringify(s)); }
+function createEmptyStats() {
+  return { total:0, byDate:{}, archetypes:{}, ds:{D:0,S:0,Sw:0}, sm:{Sad:0,Mas:0}, sex:{sexual:0,ace:0}, gp:{male:0,female:0,nb:0,any:0} };
+}
+
+function saveStats(sc, archName) {
+  const s = loadStats();
+  s.total = (s.total||0) + 1;
+  s.byDate[TODAY] = (s.byDate[TODAY]||0) + 1;
+  s.archetypes[archName] = (s.archetypes[archName]||0) + 1;
+  // D/s
+  if (sc.dPct > 55) s.ds.D++;
+  else if (sc.sPct > 55) s.ds.S++;
+  else s.ds.Sw++;
+  // S/M
+  if (sc.sadPct > 55) s.sm.Sad++;
+  if (sc.masPct > 55) s.sm.Mas++;
+  // Sex
+  if (sc.sexPct > 55) s.sex.sexual++;
+  else if (sc.sexPct < 35) s.sex.ace++;
+  // GP
+  const topGp = Object.entries(sc.gpPct).sort((a,b)=>b[1]-a[1])[0];
+  if (topGp) s.gp[topGp[0]] = (s.gp[topGp[0]]||0) + 1;
+  saveToLS(s);
+}
+
+function renderStats() {
+  const s = loadStats();
+  document.getElementById('statTotal').textContent = s.total;
+  const todayCount = s.byDate[TODAY] || 0;
+  document.getElementById('statToday').textContent = todayCount;
+
+  // Archetype distribution
+  const ad = document.getElementById('archetypeDistribution');
+  ad.innerHTML = '';
+  const sortedA = Object.entries(s.archetypes).sort((a,b)=>b[1]-a[1]);
+  const aMax = Math.max(...sortedA.map(x=>x[1]), 1);
+  const aCls = ['tp','tpk','tr','tb','ty','tg'];
+  sortedA.forEach(([name, cnt], i) => {
+    const pct = Math.round(cnt/s.total*100);
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem';
+    row.innerHTML = `<div style="width:70px;font-size:.8rem;text-align:right;color:var(--muted)">${name}</div>
+      <div class="dim-bar-bg"><div class="dim-bar-fill" style="background:linear-gradient(90deg,#7c3aed,#db2777);width:${Math.round(cnt/aMax*100)}%"></div></div>
+      <div style="width:50px;font-size:.78rem;color:var(--muted);text-align:right">${pct}% (${cnt})</div>`;
+    ad.appendChild(row);
+  });
+  if (sortedA.length === 0) ad.innerHTML = '<p style="color:var(--muted);font-size:.85rem">暂无数据，完成测试后自动记录</p>';
+
+  // D/s
+  const ds = document.getElementById('dsDistribution');
+  const dMax = Math.max(s.ds.D, s.ds.S, s.ds.Sw, 1);
+  ds.innerHTML = [
+    {label:'偏 Dominant',val:s.ds.D,color:'linear-gradient(90deg,#7c3aed,#c084fc)'},
+    {label:'偏 Submissive',val:s.ds.S,color:'linear-gradient(90deg,#f472b6,#db2777)'},
+    {label:'Switch',val:s.ds.Sw,color:'linear-gradient(90deg,#d97706,#fbbf24)'}
+  ].map(r=>`<div class="dimension-row"><div class="dim-label right" style="color:var(--muted)">${r.label}</div>
+    <div class="dim-bar-bg"><div class="dim-bar-fill" style="background:${r.color};width:${Math.round(r.val/dMax*100)}%"></div></div>
+    <div class="dim-val" style="color:var(--muted)">${s.total>0?Math.round(r.val/s.total*100):0}%</div></div>`).join('');
+
+  // S/M
+  const sm = document.getElementById('smDistribution');
+  const smTotal = Math.max(s.total, 1);
+  sm.innerHTML = [
+    {label:'偏 Sadist',val:s.sm.Sad,color:'linear-gradient(90deg,#dc2626,#f87171)'},
+    {label:'偏 Masochist',val:s.sm.Mas,color:'linear-gradient(90deg,#0891b2,#38bdf8)'}
+  ].map(r=>`<div class="dimension-row"><div class="dim-label right" style="color:var(--muted)">${r.label}</div>
+    <div class="dim-bar-bg"><div class="dim-bar-fill" style="background:${r.color};width:${Math.round(r.val/smTotal*100)}%"></div></div>
+    <div class="dim-val" style="color:var(--muted)">${Math.round(r.val/smTotal*100)}%</div></div>`).join('');
+
+  // Sexual
+  const sexEl = document.getElementById('sexualDistribution');
+  sexEl.innerHTML = [
+    {label:'有性倾向',val:s.sex.sexual,color:'linear-gradient(90deg,#6d28d9,#f472b6)'},
+    {label:'Ace 倾向',val:s.sex.ace,color:'var(--muted)'},
+    {label:'中间段',val:Math.max(0,s.total-s.sex.sexual-s.sex.ace),color:'var(--border)'}
+  ].map(r=>`<div class="dimension-row"><div class="dim-label right" style="color:var(--muted)">${r.label}</div>
+    <div class="dim-bar-bg"><div class="dim-bar-fill" style="background:${r.color};width:${Math.round(r.val/smTotal*100)}%"></div></div>
+    <div class="dim-val" style="color:var(--muted)">${Math.round(r.val/smTotal*100)}%</div></div>`).join('');
+
+  // Gender pref
+  const gpEl = document.getElementById('genderDistribution');
+  const gpLabels = {male:'男性偏好',female:'女性偏好',nb:'非二元偏好',any:'无性别偏好'};
+  const gpColors = {male:'#38bdf8',female:'#f472b6',nb:'#c084fc',any:'#34d399'};
+  const gpMax = Math.max(...Object.values(s.gp), 1);
+  gpEl.innerHTML = Object.entries(gpLabels).map(([k,l])=>
+    `<div class="dimension-row"><div class="dim-label right" style="color:var(--muted)">${l}</div>
+    <div class="dim-bar-bg"><div class="dim-bar-fill" style="background:${gpColors[k]};width:${Math.round((s.gp[k]||0)/gpMax*100)}%"></div></div>
+    <div class="dim-val" style="color:var(--muted)">${s.total>0?Math.round((s.gp[k]||0)/s.total*100):0}%</div></div>`
+  ).join('');
+}
+
+// ─────────────────────────────────────────────────
+// TABS
+// ─────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+  ['test','stats','about'].forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    if (btn) btn.classList.toggle('active', t === tab);
+    const page = document.getElementById('page-' + t);
+    if (page) {
+      if (t === tab) page.classList.remove('hidden');
+      else page.classList.add('hidden');
+    }
+  });
+  if (tab === 'stats') renderStats();
+  if (tab === 'test') {
+    const rp = document.getElementById('page-result');
+    // keep result visible if it was shown from shared link
+    if (!rp.classList.contains('hidden')) {
+      // result is showing, hide test tab content
+    }
+  }
+}
+
+// Override page-result visibility on tab switch
+const origSwitch = switchTab;
+
+// ─────────────────────────────────────────────────
+// BOOT
+// ─────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
